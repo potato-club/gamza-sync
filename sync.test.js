@@ -10,7 +10,7 @@ const failWith = (code) => async () => {
 
 // 저장 공간은 저장할 때마다 복사해 둔다. deliver는 차례로 부를 가짜 전송이고, 받은 글을 delivered에 남긴다.
 function setup(...delivers) {
-  const saved = { state: undefined };
+  const saved = { state: { consentedAt: 1 } };
   const delivered = [];
   const sync = createSync({
     load: async () => structuredClone(saved.state),
@@ -113,4 +113,29 @@ test("최근 보낸 글을 새로운 순서로 3개까지 기억한다", async (
   const { sync, saved } = setup(...[1, 2, 3, 4, 5, 6].map((id) => async () => id));
   for (const id of [1, 2, 3, 4, 5, 6]) await sync.publish({ ...publish({ title: `글 ${id}` }), id: `v${id}` });
   assert.deepEqual(saved.state.recent.map(({ postId, title }) => [postId, title]), [6, 5, 4].map((id) => [id, `글 ${id}`]));
+});
+
+test("동의하기 전에 발행한 글은 저장하지도 보내지도 않는다", async () => {
+  const { sync, saved, delivered } = setup(async () => 7);
+  saved.state = {};
+  assert.equal(await sync.publish(publish()), undefined);
+  assert.equal(delivered.length, 0);
+  assert.equal(JSON.stringify(saved.state).includes("본문"), false);
+});
+
+test("동의하기 전의 임시글은 ID도 기억하지 않는다", async () => {
+  const { sync, saved } = setup();
+  saved.state = {};
+  await sync.publish(publish({ is_temp: true }));
+  assert.equal(JSON.stringify(saved.state).includes("abc"), false);
+});
+
+test("이전 버전에서 보관한 글도 동의하기 전에는 다시 보내지 않는다", async () => {
+  const { sync, saved, delivered } = setup(async () => 7);
+  saved.state = { pending: { abc: { ...publish(), sentTitles: [] } } };
+  assert.equal(await sync.retry("abc"), undefined);
+  assert.equal(delivered.length, 0);
+
+  saved.state.consentedAt = 1;
+  assert.equal(await sync.retry("abc"), "sent");
 });

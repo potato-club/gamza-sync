@@ -28,7 +28,11 @@ function retryButton({ id, title, isSending }) {
 }
 
 async function render() {
-  const { pending = {}, recent = [] } = await chrome.storage.local.get(["pending", "recent"]);
+  const { consentedAt, pending = {}, recent = [] } = await chrome.storage.local.get(["consentedAt", "pending", "recent"]);
+  $("#consent").hidden = Boolean(consentedAt);
+  for (const part of ["#login-status", "#app", "footer"]) $(part).hidden = !consentedAt;
+  if (!consentedAt) return;
+
   const entries = Object.entries(pending).filter(([, { post }]) => shouldSync(post));
   const sending = await chrome.runtime.sendMessage({ type: "sending", ids: entries.map(([id]) => id) });
   const waiting = entries.map(([id, { post, message }]) => ({ id, title: post.title, message, isSending: sending.includes(id) }));
@@ -79,4 +83,14 @@ async function checkLogin() {
 
 $("#login").onclick = () => chrome.tabs.create({ url: "https://api.gamza.xyz/oauth2/authorization/github" });
 chrome.storage.onChanged.addListener(render);
-render().then(checkLogin);
+
+async function start() {
+  await render();
+  const { consentedAt } = await chrome.storage.local.get("consentedAt");
+  if (consentedAt) await checkLogin(); // 동의하기 전에는 감자 기술 블로그에도 요청하지 않는다.
+}
+$("#agree").onclick = async () => {
+  await chrome.storage.local.set({ consentedAt: Date.now() });
+  await start();
+};
+start();

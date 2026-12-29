@@ -5,6 +5,7 @@ import { toPostRequest } from "./to-post-request.js";
 const RECENT_COUNT = 3; // 더 늘리면 팝업이 Chrome의 최대 높이(600px)를 넘을 수 있다
 
 // 발행한 글을 감자 기술 블로그로 보내고 결과를 기억한다.
+//   consentedAt: 사용자가 동의한 시각. 없으면 아무 글도 저장하거나 보내지 않는다
 //   unsent: 아직 안 보낸 velog 글 ID 목록, sent: { velog 글 ID: 감자 글 ID }
 //   pending: { velog 글 ID: 보내는 중이거나 실패한 글 }. sentTitles는 감자에 등록됐을 수도 있는 제목들이다.
 // deliver(글)은 감자 글 ID를 돌려주거나 code가 있는 오류로 실패한다(send-post.js).
@@ -29,9 +30,9 @@ export function createSync({ load, save, deliver }) {
     sending.add(id);
     try {
       // 도중에 브라우저가 꺼져도 "등록됐는지 모름"으로 남도록 보내기 전에 적어 둔다.
-      const entry = await update(({ pending }) => {
+      const entry = await update(({ consentedAt, pending }) => {
         const before = pending[id];
-        if (!before || !shouldSync(before.post)) return;
+        if (!consentedAt || !before || !shouldSync(before.post)) return;
         const { title } = toPostRequest(before.post);
         pending[id] = { ...before, sentTitles: [...new Set([...before.sentTitles, title])], code: "UNKNOWN", message: "보내다가 중단됐습니다" };
         return before;
@@ -63,6 +64,7 @@ export function createSync({ load, save, deliver }) {
     // velog에 저장된 글을 받는다. 보냈으면 "sent", 실패했으면 "failed", 보낼 글이 아니면 undefined다.
     async publish({ id, isNew, url, post }) {
       await update((state) => {
+        if (!state.consentedAt) return;
         const plan = planSync({ id, isNew, post }, state);
         state.unsent = plan.unsent;
         const waiting = state.pending[id];

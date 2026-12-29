@@ -2,6 +2,8 @@
 // 확장 API를 쓸 수 없는 환경이다. 여기서 무엇이 실패해도 velog의 발행은 그대로 되어야 한다.
 (() => {
   const originalFetch = window.fetch;
+  let hasConsent = false;
+  document.addEventListener("gamza-sync:start", () => (hasConsent = true));
 
   async function report(body, response) {
     const { input } = JSON.parse(body).variables;
@@ -22,7 +24,7 @@
   window.fetch = async function (input, init) {
     const response = await originalFetch.call(this, input, init);
     const body = init?.body;
-    if (response.ok && typeof body === "string" && /\b(writePost|editPost)\b/.test(body)) {
+    if (hasConsent && response.ok && typeof body === "string" && /\b(writePost|editPost)\b/.test(body)) {
       await report(body, response).catch((error) => console.warn("[gamza-sync] 발행한 글을 읽지 못했습니다:", error));
     }
     return response;

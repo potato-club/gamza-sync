@@ -45,6 +45,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   return true; // 끝날 때까지 백그라운드가 꺼지지 않게 한다.
 });
 
+// 설치하거나 업데이트한 뒤 아직 동의하지 않았으면 팝업을 열어 보도록 알린다.
+chrome.runtime.onInstalled.addListener(async () => {
+  const { consentedAt } = await chrome.storage.local.get("consentedAt");
+  if (!consentedAt) await chrome.action.setBadgeText({ text: "!" });
+});
+
 // 보내는 도중 브라우저가 꺼졌던 글을 알린다.
 chrome.runtime.onStartup.addListener(async () => {
   const { pending = {} } = await chrome.storage.local.get("pending");
