@@ -3,60 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <title>velog · 감자 기술 블로그 동시 등록</title>
-    <style>
-      :root { color-scheme: light; background: #fff; }
-      body { width: 320px; margin: 16px; font: 14px/1.5 system-ui, sans-serif; }
-      h1 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
-      h1 img { width: 36px; }
-      h2 { margin: 0 0 4px; font-size: 14px; }
-      p { margin: 4px 0; }
-      section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #8884; }
-      ul { margin: 0; padding: 0; list-style: none; }
-      li { padding: 6px 0; overflow-wrap: anywhere; }
-      small { display: block; opacity: 0.75; }
-      .row { display: flex; justify-content: space-between; align-items: center; }
-      .row h2 { margin: 0; }
-      #login { margin-top: 8px; }
-      #login-status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #888; }
-      #login-status[data-state="in"]::before { background: #22a55b; }
-      #login-status[data-state="unknown"]::before { background: #e08a00; }
-      nav { display: flex; gap: 16px; }
-    </style>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
   </head>
   <body>
-    <h1><img src="logo.png" alt="" />velog · 감자 기술 블로그 동시 등록</h1>
-    <p>velog에서 새 글을 공개로 발행하면 자동으로 함께 등록됩니다.</p>
-
-    <section>
-      <div class="row">
-        <h2>로그인 상태</h2>
-        <span id="login-status" role="status">확인 중</span>
+    <header>
+      <h1>velog · 감자 기술 블로그 동시 등록</h1>
+      <span id="login-status" role="status">확인 중</span>
+    </header>
+    <main>
+      <div class="now">
+        <div aria-live="polite">
+          <h2 id="headline">확인하는 중입니다</h2>
+          <div id="detail"></div>
+        </div>
+        <img src="logo.png" alt="" width="76" height="67" />
       </div>
-      <button id="login" hidden>감자 기술 블로그 로그인</button>
-    </section>
-
-    <section id="pending-section" hidden>
-      <h2>보내지 못한 글</h2>
-      <ul id="pending" aria-live="polite"></ul>
-    </section>
-
-    <section>
-      <h2>최근 보낸 글</h2>
-      <p id="empty">아직 없습니다. velog에서 글을 공개로 발행해 보세요.</p>
-      <ul id="recent"></ul>
-    </section>
-
-    <section>
-      <small>임시저장·비공개 글은 보내지 않습니다. 발행한 뒤 velog에서 고친 내용은 아직 반영되지 않습니다.</small>
-    </section>
-
-    <section>
+      <button id="login" class="main" type="button" hidden>감자 기술 블로그 로그인</button>
+      <ul id="waiting" aria-label="보내지 못한 글"></ul>
+      <ul id="recent" aria-label="최근 보낸 글"></ul>
+    </main>
+    <footer>
+      <p>임시저장·비공개 글은 보내지 않습니다. 발행한 뒤 velog에서 고친 내용은 아직 반영되지 않습니다.</p>
       <nav>
         <a href="https://velog.io/write" target="_blank">velog 글쓰기</a>
         <a href="https://blog.gamza.xyz" target="_blank">감자 기술 블로그 열기</a>
       </nav>
-    </section>
-
-    <script type="module" src="popup.js"></script>
+    </footer>
   </body>
 </html>

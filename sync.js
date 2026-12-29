@@ -2,7 +2,7 @@ import { planSync } from "./plan-sync.js";
 import { shouldSync } from "./should-sync.js";
 import { toPostRequest } from "./to-post-request.js";
 
-const RECENT_COUNT = 5; // 팝업에 보여 줄 만큼만 둔다
+const RECENT_COUNT = 3; // 더 늘리면 팝업이 Chrome의 최대 높이(600px)를 넘을 수 있다
 
 // 발행한 글을 감자 기술 블로그로 보내고 결과를 기억한다.
 //   unsent: 아직 안 보낸 velog 글 ID 목록, sent: { velog 글 ID: 감자 글 ID }

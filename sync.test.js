@@ -109,8 +109,8 @@ test("여러 글을 동시에 처리해도 기록을 잃지 않는다", async ()
   assert.deepEqual(saved.state.sent, { abc: 7, def: 8 });
 });
 
-test("최근 보낸 글을 새로운 순서로 5개까지 기억한다", async () => {
+test("최근 보낸 글을 새로운 순서로 3개까지 기억한다", async () => {
   const { sync, saved } = setup(...[1, 2, 3, 4, 5, 6].map((id) => async () => id));
   for (const id of [1, 2, 3, 4, 5, 6]) await sync.publish({ ...publish({ title: `글 ${id}` }), id: `v${id}` });
-  assert.deepEqual(saved.state.recent.map(({ postId, title }) => [postId, title]), [6, 5, 4, 3, 2].map((id) => [id, `글 ${id}`]));
+  assert.deepEqual(saved.state.recent.map(({ postId, title }) => [postId, title]), [6, 5, 4].map((id) => [id, `글 ${id}`]));
 });
