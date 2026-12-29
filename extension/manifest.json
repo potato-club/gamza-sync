@@ -6,10 +6,10 @@
   "icons": { "128": "icon.png" },
   "permissions": ["storage"],
   "host_permissions": ["https://api.gamza.xyz/*", "https://velog.velcdn.com/*"],
-  "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_icon": "icon.png", "default_title": "velog · 감자 기술 블로그 동시 등록", "default_popup": "popup.html" },
+  "background": { "service_worker": "background/background.js", "type": "module" },
+  "action": { "default_icon": "icon.png", "default_title": "velog · 감자 기술 블로그 동시 등록", "default_popup": "popup/popup.html" },
   "content_scripts": [
-    { "matches": ["https://velog.io/*"], "js": ["intercept.js"], "run_at": "document_start", "world": "MAIN" },
-    { "matches": ["https://velog.io/*"], "js": ["bridge.js"], "run_at": "document_start" }
+    { "matches": ["https://velog.io/*"], "js": ["content/intercept.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://velog.io/*"], "js": ["content/bridge.js"], "run_at": "document_start" }
   ]
 }

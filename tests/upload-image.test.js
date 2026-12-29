@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { uploadImage } from "./upload-image.js";
+import { uploadImage } from "../extension/background/upload-image.js";
 
 const URL = "https://velog.velcdn.com/images/me/post/1/image.png";
 const png = () => new Response(new Uint8Array(10), { headers: { "content-type": "image/png" } });

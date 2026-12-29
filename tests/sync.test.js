@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createSync } from "./sync.js";
+import { createSync } from "../extension/background/sync.js";
 
 const post = (changes) => ({ title: "제목", body: "본문", tags: [], is_temp: false, is_private: false, ...changes });
 const publish = (changes, isNew = true) => ({ id: "abc", isNew, url: "https://velog.io/@me/글", post: post(changes) });

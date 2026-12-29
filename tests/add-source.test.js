@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addSource, hasSource } from "./add-source.js";
+import { addSource, hasSource } from "../extension/shared/add-source.js";
 
 const URL = "https://velog.io/@me/글";
 

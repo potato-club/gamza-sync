@@ -6,17 +6,17 @@
 
 ```bash
 mkdir -p dist && rm -f dist/gamza-sync.zip
-zip -r dist/gamza-sync.zip manifest.json icon.png logo.png popup.html popup.css fonts *.js -x '*.test.js' '*.DS_Store'
+(cd extension && zip -r ../dist/gamza-sync.zip . -x '*.DS_Store')
 ```
 
-새 버전을 올릴 때는 먼저 `manifest.json`의 `version`을 올린다.
+새 버전을 올릴 때는 먼저 `extension/manifest.json`의 `version`을 올린다.
 
 ## 스토어 등록정보
 
 - **이름과 요약**: `manifest.json`에서 자동으로 가져온다.
 - **카테고리**: 도구
 - **언어**: 한국어
-- **아이콘**: `icon.png` (128×128)
+- **아이콘**: `extension/icon.png` (128×128)
 - **스크린샷**: `store/screenshots/` (1280×800, 번호 순서대로)
 - **홈페이지 URL**: `https://github.com/potato-club/gamza-sync`
 - **지원 URL**: `https://github.com/potato-club/gamza-sync/issues`

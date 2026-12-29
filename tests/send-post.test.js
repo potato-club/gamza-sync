@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addSource } from "./add-source.js";
-import { isLoggedIn, sendPost } from "./send-post.js";
+import { addSource } from "../extension/shared/add-source.js";
+import { isLoggedIn, sendPost } from "../extension/shared/send-post.js";
 
 const URL = "https://velog.io/@me/글";
 const request = { title: "제목", content: addSource("본문", URL, "제목"), tags: ["React"] };

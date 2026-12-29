@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { planSync } from "./plan-sync.js";
+import { planSync } from "../extension/background/plan-sync.js";
 
 const publicPost = { is_temp: false, is_private: false };
 const draft = { is_temp: true, is_private: false };

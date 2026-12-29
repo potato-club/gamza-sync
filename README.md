@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo.png" width="120" alt="감자 기술 블로그 로고" />
+  <img src="extension/popup/logo.png" width="120" alt="감자 기술 블로그 로고" />
   <h1>gamza-sync</h1>
   <p><b>velog에 글을 발행하면 감자 기술 블로그에도 등록해 주는 Chrome 확장</b></p>
   <p>
@@ -111,7 +111,7 @@ node --test
 
 1. 이 저장소를 내려받습니다. (**Code → Download ZIP** 후 압축 풀기)
 2. Chrome에서 `chrome://extensions`를 열고 **개발자 모드**를 켭니다.
-3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 폴더를 고릅니다.
+3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 `extension` 폴더를 고릅니다.
 4. 확장 아이콘을 눌러 안내를 읽고 동의한 뒤, 감자 기술 블로그에 로그인합니다.
 5. 열려 있던 velog 탭을 새로고침하고 글을 발행합니다.
 

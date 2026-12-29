@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fitImage } from "./fit-image.js";
+import { fitImage } from "../extension/background/fit-image.js";
 
 const LIMIT = 3 * 1024 * 1024;
 const image = (size, name = "a.png", type = "image/png") => new File([new Uint8Array(size)], name, { type });

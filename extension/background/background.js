@@ -1,7 +1,7 @@
-import { addSource } from "./add-source.js";
+import { addSource } from "../shared/add-source.js";
 import { moveImages } from "./move-images.js";
-import { sendPost } from "./send-post.js";
-import { shouldSync } from "./should-sync.js";
+import { sendPost } from "../shared/send-post.js";
+import { shouldSync } from "../shared/should-sync.js";
 import { createSync } from "./sync.js";
 import { toPostRequest } from "./to-post-request.js";
 import { uploadImage } from "./upload-image.js";

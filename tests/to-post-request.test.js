@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { toPostRequest } from "./to-post-request.js";
+import { toPostRequest } from "../extension/background/to-post-request.js";
 
 const convert = (changes) =>
   toPostRequest({ title: "제목", body: "본문", tags: [], is_temp: false, is_private: false, ...changes });

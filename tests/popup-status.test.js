@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { popupStatus } from "./popup-status.js";
+import { popupStatus } from "../extension/popup/popup-status.js";
 
 const failed = { title: "글", message: "서버 오류", isSending: false };
 const sending = { ...failed, isSending: true };

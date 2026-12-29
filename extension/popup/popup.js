@@ -1,6 +1,6 @@
 import { popupStatus } from "./popup-status.js";
-import { isLoggedIn } from "./send-post.js";
-import { shouldSync } from "./should-sync.js";
+import { isLoggedIn } from "../shared/send-post.js";
+import { shouldSync } from "../shared/should-sync.js";
 
 const LOGIN_TEXT = { checking: "확인 중", in: "로그인됨", out: "로그아웃됨", unknown: "확인 실패" };
 const $ = (selector) => document.querySelector(selector);

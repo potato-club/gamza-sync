@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { moveImages } from "./move-images.js";
+import { moveImages } from "../extension/background/move-images.js";
 
 const velog = (name) => `https://velog.velcdn.com/images/me/post/${name}`;
 

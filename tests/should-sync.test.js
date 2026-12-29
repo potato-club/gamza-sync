@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { shouldSync } from "./should-sync.js";
+import { shouldSync } from "../extension/shared/should-sync.js";
 
 test("공개 글은 보낸다", () => {
   assert.equal(shouldSync({ is_temp: false, is_private: false }), true);
