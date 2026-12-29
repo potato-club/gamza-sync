@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "gamza-sync: velog · 감자 기술 블로그 동시 발행",
+  "name": "gamza-sync: velog · 감자 기술 블로그 동시 등록",
   "version": "0.1.0",
   "description": "velog에 발행한 글을 감자 기술 블로그에도 등록합니다.",
   "permissions": ["storage"],
   "host_permissions": ["https://api.gamza.xyz/*", "https://velog.velcdn.com/*"],
   "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_title": "velog · 감자 기술 블로그 동시 발행", "default_popup": "popup.html" },
+  "action": { "default_title": "velog · 감자 기술 블로그 동시 등록", "default_popup": "popup.html" },
   "content_scripts": [
     { "matches": ["https://velog.io/*"], "js": ["intercept.js"], "run_at": "document_start", "world": "MAIN" },
     { "matches": ["https://velog.io/*"], "js": ["bridge.js"], "run_at": "document_start" }
