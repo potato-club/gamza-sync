@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript ES Modules" />
     <img src="https://img.shields.io/badge/dependencies-0-22a55b" alt="의존성 0개" />
   </p>
-  <img src="docs/images/popup-sent.png" width="320" alt="모두 등록했습니다라는 제목과 최근 보낸 글이 나오는 팝업" />
+  <img src="docs/images/popup/sent.png" width="320" alt="모두 등록했습니다라는 제목과 최근 보낸 글이 나오는 팝업" />
 </div>
 
 ## 왜 만들었나
@@ -25,15 +25,15 @@
 
 ## 상황별 화면
 
-| 처음 실행 | 로그인이 풀린 채 발행 | 보내는 중 |
-|:---:|:---:|:---:|
-| <img src="docs/images/popup-logged-out.png" width="250" alt="로그인이 필요합니다라는 제목과 로그인 버튼" /> | <img src="docs/images/popup-login-required.png" width="250" alt="로그인이 필요합니다라는 제목, 로그인 버튼, 보관한 글과 보내지 못한 이유" /> | <img src="docs/images/popup-sending.png" width="250" alt="글을 보내는 중입니다라는 제목과 비활성화된 버튼" /> |
-| 로그인 버튼을 보여 줍니다 | 글을 보관하고 이유를 알립니다 | 두 번 보내지 못하게 막습니다 |
+| 처음 실행 | 로그인 전 | 로그인이 풀린 채 발행 | 보내는 중 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/popup/consent.png" width="200" alt="읽는 정보와 보내는 곳을 알리는 안내와 동의하고 시작하기 버튼" /> | <img src="docs/images/popup/logged-out.png" width="200" alt="로그인이 필요합니다라는 제목과 로그인 버튼" /> | <img src="docs/images/popup/login-required.png" width="200" alt="로그인이 필요합니다라는 제목, 로그인 버튼, 보관한 글과 보내지 못한 이유" /> | <img src="docs/images/popup/sending.png" width="200" alt="글을 보내는 중입니다라는 제목과 비활성화된 버튼" /> |
+| 동의하기 전에는 글을 읽지 않습니다 | 로그인 버튼을 보여 줍니다 | 글을 보관하고 이유를 알립니다 | 두 번 보내지 못하게 막습니다 |
 
-| 등록 완료 | 서버 오류 | 로그인 확인 실패 |
-|:---:|:---:|:---:|
-| <img src="docs/images/popup-sent.png" width="250" alt="모두 등록했습니다라는 제목과 최근 보낸 글 목록" /> | <img src="docs/images/popup-unknown.png" width="250" alt="글 1개를 보내지 못했습니다라는 제목, 서버 오류, 다시 보내기 버튼" /> | <img src="docs/images/popup-check-failed.png" width="250" alt="로그인을 확인하지 못했습니다라는 제목과 주황 점" /> |
-| 등록된 글로 바로 이동합니다 | 이미 등록됐는지 확인한 뒤 다시 보냅니다 | 로그아웃으로 단정하지 않습니다 |
+| 등록 완료 | 서버 오류 | 여러 글이 실패 | 로그인 확인 실패 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/popup/sent.png" width="200" alt="모두 등록했습니다라는 제목과 최근 보낸 글 목록" /> | <img src="docs/images/popup/unknown.png" width="200" alt="글 1개를 보내지 못했습니다라는 제목, 서버 오류, 다시 보내기 버튼" /> | <img src="docs/images/popup/many.png" width="200" alt="글 2개를 보내지 못했습니다라는 제목과 글마다 있는 다시 보내기 버튼" /> | <img src="docs/images/popup/check-failed.png" width="200" alt="로그인을 확인하지 못했습니다라는 제목과 주황 점" /> |
+| 등록된 글로 바로 이동합니다 | 이미 등록됐는지 확인한 뒤 다시 보냅니다 | 글마다 이유를 보고 다시 보냅니다 | 로그아웃으로 단정하지 않습니다 |
 
 <sub>확장을 Chrome에 설치하고 테스트용 서버로 각 상황을 만들어 찍은 화면입니다.</sub>
 
@@ -96,8 +96,8 @@ velog는 쓰는 도중 글을 자동으로 임시저장합니다. 그래서 첫 
 
 ## 개발 방식
 
-- **TDD**: 정상, 실패, 경계값 조건을 먼저 정하고 실패하는 테스트를 쓴 뒤 구현했습니다. 테스트 코드(561줄)가 구현 코드(430줄)보다 많습니다.
-- **테스트 75개**: 외부 라이브러리 없이 Node.js에 들어 있는 `node:test`로 돌립니다.
+- **TDD**: 정상, 실패, 경계값 조건을 먼저 정하고 실패하는 테스트를 쓴 뒤 구현했습니다. 테스트 코드(586줄)가 구현 코드(459줄)보다 많습니다.
+- **테스트 78개**: 외부 라이브러리 없이 Node.js에 들어 있는 `node:test`로 돌립니다.
 - **연결 확인**: 실제 Chrome에 확장을 설치해 발행부터 등록까지 테스트용 서버로 확인하고, 실제 velog 글로도 한 번 확인했습니다.
 - **AI 도구 활용**: 요구사항, 테스트 조건, 설계 결정은 직접 정하고 코드는 AI 코딩 도구와 함께 작성했습니다.
 
@@ -112,13 +112,17 @@ node --test
 1. 이 저장소를 내려받습니다. (**Code → Download ZIP** 후 압축 풀기)
 2. Chrome에서 `chrome://extensions`를 열고 **개발자 모드**를 켭니다.
 3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 폴더를 고릅니다.
-4. 확장 아이콘을 눌러 감자 기술 블로그에 로그인합니다.
+4. 확장 아이콘을 눌러 안내를 읽고 동의한 뒤, 감자 기술 블로그에 로그인합니다.
 5. 열려 있던 velog 탭을 새로고침하고 글을 발행합니다.
+
+## 개인정보
+
+동의하기 전에는 글을 읽거나 보내지 않습니다. 읽고 저장하고 보내는 정보는 [개인정보 처리방침](PRIVACY.md)에 정리했습니다.
 
 ## 알려진 한계와 다음 할 일
 
 - 발행한 뒤 velog에서 고친 내용은 아직 반영하지 않습니다. **다음에 만들 기능입니다.**
-- 확장을 설치한 브라우저에서 발행한 글만 등록합니다.
+- 확장을 설치한 브라우저에서 발행한 글만 등록합니다. 동의하기 전에 쓰던 임시저장 글은 등록되지 않을 수 있습니다.
 - 본문이 한글 약 2만 자를 넘으면 감자 기술 블로그의 저장 한도 때문에 등록되지 않습니다.
 - velog가 발행 요청의 형식을 바꾸면 확장도 고쳐야 합니다.
 - 감자 기술 블로그에서 함께 고칠 것은 [후속 작업](docs/gamza-tech-blog-todo.md)에 정리했습니다.
