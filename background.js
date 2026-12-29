@@ -10,7 +10,7 @@ const sync = createSync({
   load: () => chrome.storage.local.get(),
   save: (state) => chrome.storage.local.set(state),
   deliver: ({ post, url, sentTitles }) =>
-    sendPost({ ...toPostRequest(post), content: addSource(post.body, url) }, url, {
+    sendPost({ ...toPostRequest(post), content: addSource(post.body, url, post.title) }, url, {
       sentTitles,
       prepareContent: (content) => moveImages(content, uploadImage),
     }),

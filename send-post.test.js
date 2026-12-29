@@ -4,7 +4,7 @@ import { addSource } from "./add-source.js";
 import { isLoggedIn, sendPost } from "./send-post.js";
 
 const URL = "https://velog.io/@me/글";
-const request = { title: "제목", content: addSource("본문", URL), tags: ["React"] };
+const request = { title: "제목", content: addSource("본문", URL, "제목"), tags: ["React"] };
 
 const reply = (data, status = 200) => Response.json({ status, message: "서버 메시지", data }, { status });
 const networkError = () => {
