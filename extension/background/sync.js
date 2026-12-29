@@ -7,7 +7,8 @@ const RECENT_COUNT = 3; // 더 늘리면 팝업이 Chrome의 최대 높이(600px
 // 발행한 글을 감자 기술 블로그로 보내고 결과를 기억한다.
 //   consentedAt: 사용자가 동의한 시각. 없으면 아무 글도 저장하거나 보내지 않는다
 //   unsent: 아직 안 보낸 velog 글 ID 목록, sent: { velog 글 ID: 감자 글 ID }
-//   pending: { velog 글 ID: 보내는 중이거나 실패한 글 }. sentTitles는 감자에 등록됐을 수도 있는 제목들이다.
+//   pending: { velog 글 ID: 보내는 중이거나 실패한 글 }.
+//   sentTitles는 감자에 등록됐을 수도 있는 제목들이다.
 // deliver(글)은 감자 글 ID를 돌려주거나 code가 있는 오류로 실패한다(send-post.js).
 export function createSync({ load, save, deliver }) {
   const sending = new Set();
@@ -34,7 +35,12 @@ export function createSync({ load, save, deliver }) {
         const before = pending[id];
         if (!consentedAt || !before || !shouldSync(before.post)) return;
         const { title } = toPostRequest(before.post);
-        pending[id] = { ...before, sentTitles: [...new Set([...before.sentTitles, title])], code: "UNKNOWN", message: "보내다가 중단됐습니다" };
+        pending[id] = {
+          ...before,
+          sentTitles: [...new Set([...before.sentTitles, title])],
+          code: "UNKNOWN",
+          message: "보내다가 중단됐습니다",
+        };
         return before;
       });
       if (!entry) return;
@@ -44,7 +50,10 @@ export function createSync({ load, save, deliver }) {
         await update((state) => {
           delete state.pending[id];
           state.sent[id] = postId;
-          state.recent = [{ title: entry.post.title, postId, sentAt: Date.now() }, ...(state.recent ?? [])].slice(0, RECENT_COUNT);
+          state.recent = [
+            { title: entry.post.title, postId, sentAt: Date.now() },
+            ...(state.recent ?? []),
+          ].slice(0, RECENT_COUNT);
         });
         return "sent";
       } catch ({ code = "UNKNOWN", message }) {
@@ -61,7 +70,8 @@ export function createSync({ load, save, deliver }) {
   }
 
   return {
-    // velog에 저장된 글을 받는다. 보냈으면 "sent", 실패했으면 "failed", 보낼 글이 아니면 undefined다.
+    // velog에 저장된 글을 받는다. 보냈으면 "sent", 실패했으면 "failed",
+    // 보낼 글이 아니면 undefined다.
     async publish({ id, isNew, url, post }) {
       await update((state) => {
         if (!state.consentedAt) return;

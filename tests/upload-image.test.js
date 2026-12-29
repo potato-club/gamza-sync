@@ -15,7 +15,9 @@ function fakeFetch(image, uploaded) {
 }
 
 test("velog 이미지를 받아 감자 저장소에 올리고 새 주소를 돌려준다", async () => {
-  const { fetch, calls } = fakeFetch(png, () => Response.json({ status: 201, data: "https://gamza/tmp_images/1.png" }));
+  const { fetch, calls } = fakeFetch(png, () =>
+    Response.json({ status: 201, data: "https://gamza/tmp_images/1.png" })
+  );
   assert.equal(await uploadImage(URL, { fetch }), "https://gamza/tmp_images/1.png");
   assert.equal(calls[1].url, "https://api.gamza.xyz/api/v1/posts/images");
   assert.equal(calls[1].options.credentials, "include");
@@ -30,6 +32,8 @@ test("velog에서 이미지를 받지 못하면 올리지 않고 실패한다", 
 });
 
 test("감자 서버가 이미지를 거절하면 실패한다", async () => {
-  const { fetch } = fakeFetch(png, () => Response.json({ status: 500, message: "서버 오류" }, { status: 500 }));
+  const { fetch } = fakeFetch(png, () =>
+    Response.json({ status: 500, message: "서버 오류" }, { status: 500 })
+  );
   await assert.rejects(uploadImage(URL, { fetch }), /image\.png/);
 });

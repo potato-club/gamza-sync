@@ -7,14 +7,18 @@ const draft = { is_temp: true, is_private: false };
 const privatePost = { is_temp: false, is_private: true };
 
 // velog에 저장된 글 하나(writePost면 isNew)와 확장이 기억하는 목록으로 판단한다.
-const plan = (post, { isNew = false, unsent = [], sent = {} } = {}) => planSync({ id: "abc", isNew, post }, { unsent, sent });
+const plan = (post, { isNew = false, unsent = [], sent = {} } = {}) =>
+  planSync({ id: "abc", isNew, post }, { unsent, sent });
 
 test("임시저장 없이 바로 공개한 새 글은 보낸다", () => {
   assert.deepEqual(plan(publicPost, { isNew: true }), { send: true, unsent: [] });
 });
 
 test("아직 안 보낸 글을 공개하면 보내고 목록에서 뺀다", () => {
-  assert.deepEqual(plan(publicPost, { unsent: ["abc", "other"] }), { send: true, unsent: ["other"] });
+  assert.deepEqual(plan(publicPost, { unsent: ["abc", "other"] }), {
+    send: true,
+    unsent: ["other"],
+  });
 });
 
 test("목록에 없는 글의 수정은 보내지 않는다", () => {
@@ -26,7 +30,10 @@ test("이미 보낸 글은 비공개였다가 다시 공개해도 보내지 않�
 });
 
 test("임시저장한 글은 보내지 않고 목록에 한 번만 적어 둔다", () => {
-  assert.deepEqual(plan(draft, { isNew: true, unsent: ["other"] }), { send: false, unsent: ["other", "abc"] });
+  assert.deepEqual(plan(draft, { isNew: true, unsent: ["other"] }), {
+    send: false,
+    unsent: ["other", "abc"],
+  });
   assert.deepEqual(plan(draft, { unsent: ["abc"] }), { send: false, unsent: ["abc"] });
 });
 

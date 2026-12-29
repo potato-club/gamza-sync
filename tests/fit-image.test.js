@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { fitImage } from "../extension/background/fit-image.js";
 
 const LIMIT = 3 * 1024 * 1024;
-const image = (size, name = "a.png", type = "image/png") => new File([new Uint8Array(size)], name, { type });
+const image = (size, name = "a.png", type = "image/png") =>
+  new File([new Uint8Array(size)], name, { type });
 
 // 부를 때마다 sizes의 다음 크기로 줄여 주는 가짜 압축이다. 받은 인자를 calls에 남긴다.
 function fakeCompress(...sizes) {
@@ -30,14 +31,20 @@ test("정확히 3MB면 줄인다", async () => {
 test("첫 번째에 충분히 줄면 품질 90%로 한 번만 줄인다", async () => {
   const { compress, calls } = fakeCompress(LIMIT - 1);
   assert.equal((await fitImage(image(LIMIT + 1), compress))?.size, LIMIT - 1);
-  assert.deepEqual(calls.map((call) => call.quality), [0.9]);
+  assert.deepEqual(
+    calls.map((call) => call.quality),
+    [0.9]
+  );
 });
 
 test("첫 번째 결과도 크면 원본에서 품질 70%로 다시 줄인다", async () => {
   const { compress, calls } = fakeCompress(LIMIT, 200);
   const file = image(LIMIT + 1);
   assert.equal((await fitImage(file, compress))?.size, 200);
-  assert.deepEqual(calls.map((call) => call.quality), [0.9, 0.7]);
+  assert.deepEqual(
+    calls.map((call) => call.quality),
+    [0.9, 0.7]
+  );
   assert.equal(calls[1].file, file);
 });
 

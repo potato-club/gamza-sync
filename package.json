@@ -1,0 +1,13 @@
+{
+  "name": "gamza-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "format": "prettier --write .",
+    "check": "prettier --check . && node --test"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -4,7 +4,8 @@ import { popupStatus } from "../extension/popup/popup-status.js";
 
 const failed = { title: "글", message: "서버 오류", isSending: false };
 const sending = { ...failed, isSending: true };
-const headline = (state) => popupStatus({ login: "in", waiting: [], hasRecent: true, ...state }).headline;
+const headline = (state) =>
+  popupStatus({ login: "in", waiting: [], hasRecent: true, ...state }).headline;
 
 test("보낸 글이 있고 남은 글이 없으면 모두 등록했다고 알린다", () => {
   assert.equal(headline({}), "모두 등록했습니다");

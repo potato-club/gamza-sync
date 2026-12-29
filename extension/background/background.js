@@ -21,7 +21,8 @@ function isPublish({ id, isNew, url, post } = {}) {
   return (
     [id, url, post?.title, post?.body].every((value) => typeof value === "string") &&
     [isNew, post.is_temp, post.is_private].every((value) => typeof value === "boolean") &&
-    Array.isArray(post.tags) && post.tags.every((tag) => typeof tag === "string") &&
+    Array.isArray(post.tags) &&
+    post.tags.every((tag) => typeof tag === "string") &&
     url.startsWith("https://velog.io/@")
   );
 }

@@ -2,13 +2,26 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createSync } from "../extension/background/sync.js";
 
-const post = (changes) => ({ title: "제목", body: "본문", tags: [], is_temp: false, is_private: false, ...changes });
-const publish = (changes, isNew = true) => ({ id: "abc", isNew, url: "https://velog.io/@me/글", post: post(changes) });
+const post = (changes) => ({
+  title: "제목",
+  body: "본문",
+  tags: [],
+  is_temp: false,
+  is_private: false,
+  ...changes,
+});
+const publish = (changes, isNew = true) => ({
+  id: "abc",
+  isNew,
+  url: "https://velog.io/@me/글",
+  post: post(changes),
+});
 const failWith = (code) => async () => {
   throw Object.assign(new Error("이유"), { code });
 };
 
-// 저장 공간은 저장할 때마다 복사해 둔다. deliver는 차례로 부를 가짜 전송이고, 받은 글을 delivered에 남긴다.
+// 저장 공간은 저장할 때마다 복사해 둔다. deliver는 차례로 부를 가짜 전송이고,
+// 받은 글을 delivered에 남긴다.
 function setup(...delivers) {
   const saved = { state: { consentedAt: 1 } };
   const delivered = [];
@@ -104,15 +117,22 @@ test("실패한 글을 비공개로 바꾸면 다시 보내지 않는다", async
 });
 
 test("여러 글을 동시에 처리해도 기록을 잃지 않는다", async () => {
-  const { sync, saved } = setup(async () => 7, async () => 8);
+  const { sync, saved } = setup(
+    async () => 7,
+    async () => 8
+  );
   await Promise.all([sync.publish(publish()), sync.publish({ ...publish(), id: "def" })]);
   assert.deepEqual(saved.state.sent, { abc: 7, def: 8 });
 });
 
 test("최근 보낸 글을 새로운 순서로 3개까지 기억한다", async () => {
   const { sync, saved } = setup(...[1, 2, 3, 4, 5, 6].map((id) => async () => id));
-  for (const id of [1, 2, 3, 4, 5, 6]) await sync.publish({ ...publish({ title: `글 ${id}` }), id: `v${id}` });
-  assert.deepEqual(saved.state.recent.map(({ postId, title }) => [postId, title]), [6, 5, 4].map((id) => [id, `글 ${id}`]));
+  for (const id of [1, 2, 3, 4, 5, 6])
+    await sync.publish({ ...publish({ title: `글 ${id}` }), id: `v${id}` });
+  assert.deepEqual(
+    saved.state.recent.map(({ postId, title }) => [postId, title]),
+    [6, 5, 4].map((id) => [id, `글 ${id}`])
+  );
 });
 
 test("동의하기 전에 발행한 글은 저장하지도 보내지도 않는다", async () => {

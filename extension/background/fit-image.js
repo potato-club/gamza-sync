@@ -11,7 +11,8 @@ export async function fitImage(file, compress) {
   for (const quality of QUALITIES) {
     const blob = await compress(file, quality);
     // 감자 서버는 확장자로 이미지 형식을 정한다.
-    if (blob.size < MAX_BYTES) return new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
+    if (blob.size < MAX_BYTES)
+      return new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
   }
   throw new Error(`이미지를 3MB 미만으로 줄이지 못했습니다: ${file.name}`);
 }

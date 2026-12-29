@@ -6,7 +6,8 @@ import { isLoggedIn, sendPost } from "../extension/shared/send-post.js";
 const URL = "https://velog.io/@me/글";
 const request = { title: "제목", content: addSource("본문", URL, "제목"), tags: ["React"] };
 
-const reply = (data, status = 200) => Response.json({ status, message: "서버 메시지", data }, { status });
+const reply = (data, status = 200) =>
+  Response.json({ status, message: "서버 메시지", data }, { status });
 const networkError = () => {
   throw new TypeError("Failed to fetch");
 };
@@ -17,7 +18,7 @@ function fakeServer(routes) {
   const fetch = async (url, options = {}) => {
     const key = `${options.method ?? "GET"} ${url.replace("https://api.gamza.xyz", "").split("?")[0]}`;
     calls.push({ key, options });
-    return ({ "POST /api/auth/reissue": () => reply({}), ...routes })[key]();
+    return { "POST /api/auth/reissue": () => reply({}), ...routes }[key]();
   };
   const posted = () => calls.filter((call) => call.key === "POST /api/v1/posts");
   return { fetch, posted };
@@ -33,7 +34,10 @@ test("처음 보내는 글을 등록하고 감자 글 ID를 돌려준다", async
 
 // 리프레시 쿠키가 없으면 HTTP는 200이고 본문 status만 401이다. 만료됐으면 HTTP도 403이다.
 for (const [name, reissue] of [
-  ["로그인한 적이 없으면", () => Response.json({ status: 401, message: "리프레시 토큰이 없습니다." })],
+  [
+    "로그인한 적이 없으면",
+    () => Response.json({ status: 401, message: "리프레시 토큰이 없습니다." }),
+  ],
   ["로그인이 만료됐으면", () => reply(undefined, 403)],
 ]) {
   test(`${name} 로그인이 필요하다고 알리고 글을 보내지 않는다`, async () => {
@@ -51,7 +55,10 @@ test("재발급 중 서버 장애는 로그인 만료로 보지 않는다", asyn
 
 test("서버가 거절하면 이유를 담아 실패한다", async () => {
   const { fetch } = fakeServer({ "POST /api/v1/posts": () => reply(undefined, 404) });
-  await assert.rejects(sendPost(request, URL, { fetch }), { code: "FAILED", message: /서버 메시지/ });
+  await assert.rejects(sendPost(request, URL, { fetch }), {
+    code: "FAILED",
+    message: /서버 메시지/,
+  });
 });
 
 // 감자 서버는 글을 저장한 뒤 캐시를 지우다 실패해도 500을 준다.
@@ -67,7 +74,13 @@ for (const [name, respond] of [
 
 test("재시도할 때 이미 등록된 글이면 다시 등록하지 않고 그 ID를 돌려준다", async () => {
   const { fetch, posted } = fakeServer({
-    "GET /api/v1/posts/me": () => reply({ content: [{ postId: 3, title: "다른 글" }, { postId: 7, title: "제목" }] }),
+    "GET /api/v1/posts/me": () =>
+      reply({
+        content: [
+          { postId: 3, title: "다른 글" },
+          { postId: 7, title: "제목" },
+        ],
+      }),
     "GET /api/v1/posts/7": () => reply({ postId: 7, content: request.content }),
   });
   assert.equal(await sendPost(request, URL, { sentTitles: ["제목"], fetch }), 7);
@@ -90,7 +103,9 @@ for (const [name, respond] of [
 ]) {
   test(`재시도할 때 ${name} 확인하지 못하면 등록하지 않고 여전히 모른다고 알린다`, async () => {
     const { fetch, posted } = fakeServer({ "GET /api/v1/posts/me": respond });
-    await assert.rejects(sendPost(request, URL, { sentTitles: ["제목"], fetch }), { code: "UNKNOWN" });
+    await assert.rejects(sendPost(request, URL, { sentTitles: ["제목"], fetch }), {
+      code: "UNKNOWN",
+    });
     assert.equal(posted().length, 0);
   });
 }
@@ -100,7 +115,10 @@ test("재시도 전에 제목을 고쳤어도 처음 보낸 제목으로 찾는�
     "GET /api/v1/posts/me": () => reply({ content: [{ postId: 7, title: "제목" }] }),
     "GET /api/v1/posts/7": () => reply({ postId: 7, content: request.content }),
   });
-  assert.equal(await sendPost({ ...request, title: "고친 제목" }, URL, { sentTitles: ["제목"], fetch }), 7);
+  assert.equal(
+    await sendPost({ ...request, title: "고친 제목" }, URL, { sentTitles: ["제목"], fetch }),
+    7
+  );
   assert.equal(posted().length, 0);
 });
 
@@ -115,7 +133,10 @@ test("본문을 준비하지 못하면 등록하지 않고 실패한다", async 
   const prepareContent = async () => {
     throw new Error("이미지 실패");
   };
-  await assert.rejects(sendPost(request, URL, { fetch, prepareContent }), { code: "FAILED", message: "이미지 실패" });
+  await assert.rejects(sendPost(request, URL, { fetch, prepareContent }), {
+    code: "FAILED",
+    message: "이미지 실패",
+  });
   assert.equal(posted().length, 0);
 });
 
