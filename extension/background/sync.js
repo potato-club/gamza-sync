@@ -62,7 +62,7 @@ export function createSync({ load, save, deliver }) {
           // 이번에는 등록되지 않은 것이 확실하다.
           if (code !== "UNKNOWN") pending[id].sentTitles = entry.sentTitles;
         });
-        return "failed";
+        return code === "GITHUB_LOGIN_REQUIRED" ? "github-login" : "failed";
       }
     } finally {
       sending.delete(id);
@@ -71,7 +71,7 @@ export function createSync({ load, save, deliver }) {
 
   return {
     // velog에 저장된 글을 받는다. 보냈으면 "sent", 실패했으면 "failed",
-    // 보낼 글이 아니면 undefined다.
+    // GitHub로 다시 로그인해야 하면 "github-login", 보낼 글이 아니면 undefined다.
     async publish({ id, isNew, url, post }) {
       await update((state) => {
         if (!state.consentedAt) return;

@@ -1,9 +1,12 @@
 import { hasSource } from "./add-source.js";
 
 const API = "https://api.gamza.xyz";
+export const LOGIN_URL = `${API}/oauth2/authorization/github`;
 // shortcut: 재시도할 때 최근 글 100개에서만 찾는다.
 // 그보다 오래된 글을 다시 보내게 되면 다음 쪽도 찾는다.
 const RECENT_POSTS = 100;
+// 서버에 보관된 GitHub 토큰이 없거나(G001) 무효다(G002). GitHub로 로그인할 때만 새로 저장된다.
+const GITHUB_TOKEN_ERRORS = ["G001", "G002"];
 
 const failure = (code, message) => Object.assign(new Error(message), { code });
 
@@ -32,6 +35,7 @@ export async function isLoggedIn({ fetch = globalThis.fetch } = {}) {
 
 // 감자 기술 블로그에 글을 등록하고 글 ID를 돌려준다. 실패하면 code로 이유를 알린다.
 //   LOGIN_REQUIRED: 로그인해야 한다
+//   GITHUB_LOGIN_REQUIRED: 로그인은 되어 있지만 GitHub로 다시 로그인해야 한다. 등록되지 않았다
 //   FAILED: 등록되지 않았다
 //   UNKNOWN: 등록됐는지 모른다.
 //   다시 부를 때 그 제목을 sentTitles로 넘겨야 같은 글이 두 번 등록되지 않는다
@@ -43,6 +47,11 @@ export async function sendPost(
 ) {
   async function data(path, options, rejected) {
     const { ok, status, body } = await call(fetch, path, options, "UNKNOWN");
+    if (GITHUB_TOKEN_ERRORS.includes(body?.code))
+      throw failure(
+        "GITHUB_LOGIN_REQUIRED",
+        "GitHub 로그인이 만료됐습니다. 다시 보내면 로그인 탭이 열립니다"
+      );
     if (!ok)
       throw failure(
         rejected,

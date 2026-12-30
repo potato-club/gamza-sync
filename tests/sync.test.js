@@ -159,3 +159,9 @@ test("이전 버전에서 보관한 글도 동의하기 전에는 다시 보내�
   saved.state.consentedAt = 1;
   assert.equal(await sync.retry("abc"), "sent");
 });
+
+test("GitHub로 다시 로그인해야 하면 다른 실패와 구분해서 알린다", async () => {
+  const { sync, saved } = setup(failWith("GITHUB_LOGIN_REQUIRED"));
+  assert.equal(await sync.publish(publish()), "github-login");
+  assert.equal(saved.state.pending.abc.code, "GITHUB_LOGIN_REQUIRED");
+});

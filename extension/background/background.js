@@ -1,6 +1,7 @@
 import { addSource } from "../shared/add-source.js";
 import { moveImages } from "./move-images.js";
-import { sendPost } from "../shared/send-post.js";
+import { createRelogin } from "./relogin.js";
+import { LOGIN_URL, sendPost } from "../shared/send-post.js";
 import { shouldSync } from "../shared/should-sync.js";
 import { createSync } from "./sync.js";
 import { toPostRequest } from "./to-post-request.js";
@@ -15,6 +16,19 @@ const sync = createSync({
       prepareContent: (content) => moveImages(content, uploadImage),
     }),
 });
+
+// 탭 번호는 브라우저를 끄면 의미가 없으므로 그때 지워지는 session에 둔다.
+const relogin = createRelogin({
+  send: sync.retry,
+  openLogin: async () => (await chrome.tabs.create({ url: LOGIN_URL })).id,
+  load: async () => (await chrome.storage.session.get("waiting")).waiting,
+  save: (waiting) =>
+    waiting ? chrome.storage.session.set({ waiting }) : chrome.storage.session.remove("waiting"),
+});
+chrome.tabs.onUpdated.addListener((tabId, { status }) => {
+  if (status === "complete") relogin.pageLoaded(tabId).then(showResult);
+});
+chrome.tabs.onRemoved.addListener(relogin.tabClosed);
 
 // 페이지에서 온 값이라 모양을 확인한다.
 function isPublish({ id, isNew, url, post } = {}) {
@@ -38,7 +52,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.type === "publish" && fromVelog && isPublish(message.publish)) {
     sync.publish(message.publish).then(showResult).finally(respond);
   } else if (message.type === "retry" && fromPopup) {
-    sync.retry(message.id).then(showResult).finally(respond);
+    relogin.retry(message.id).then(showResult).finally(respond);
   } else if (message.type === "sending" && fromPopup) {
     respond(message.ids.filter(sync.isSending));
     return;

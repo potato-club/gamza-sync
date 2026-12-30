@@ -61,6 +61,24 @@ test("서버가 거절하면 이유를 담아 실패한다", async () => {
   });
 });
 
+// G001: 서버에 GitHub 토큰이 없음, G002: GitHub가 토큰을 거절함
+for (const [code, status] of [
+  ["G001", 404],
+  ["G002", 401],
+]) {
+  test(`서버가 ${code}로 거절하면 GitHub로 다시 로그인해야 한다고 알린다`, async () => {
+    const { fetch } = fakeServer({
+      "POST /api/v1/posts": () => Response.json({ status, code, message: "토큰" }, { status }),
+    });
+    await assert.rejects(sendPost(request, URL, { fetch }), { code: "GITHUB_LOGIN_REQUIRED" });
+  });
+}
+
+test("다른 이유의 401은 GitHub 로그인 문제로 보지 않는다", async () => {
+  const { fetch } = fakeServer({ "POST /api/v1/posts": () => reply("J001", 401) });
+  await assert.rejects(sendPost(request, URL, { fetch }), { code: "FAILED" });
+});
+
 // 감자 서버는 글을 저장한 뒤 캐시를 지우다 실패해도 500을 준다.
 for (const [name, respond] of [
   ["응답이 없으면", networkError],

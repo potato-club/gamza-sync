@@ -1,5 +1,5 @@
 import { popupStatus } from "./popup-status.js";
-import { isLoggedIn } from "../shared/send-post.js";
+import { isLoggedIn, LOGIN_URL } from "../shared/send-post.js";
 import { shouldSync } from "../shared/should-sync.js";
 
 const LOGIN_TEXT = { checking: "확인 중", in: "로그인됨", out: "로그아웃됨", unknown: "확인 실패" };
@@ -107,8 +107,7 @@ async function checkLogin() {
   await render();
 }
 
-$("#login").onclick = () =>
-  chrome.tabs.create({ url: "https://api.gamza.xyz/oauth2/authorization/github" });
+$("#login").onclick = () => chrome.tabs.create({ url: LOGIN_URL });
 chrome.storage.onChanged.addListener(render);
 
 async function start() {
